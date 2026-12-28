@@ -1,5 +1,7 @@
 # Student Performance Studio
 
+[![Automated verification](https://github.com/Ahmed-Mohamed-610/student-performance-studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ahmed-Mohamed-610/student-performance-studio/actions/workflows/ci.yml)
+
 A Streamlit educational machine-learning studio for fictional study routines, model comparisons and transparent hold-out evaluation.
 
 **Original project:** [Ahmed Khater — smart](https://github.com/hamedxx420-rgb/smart) (commit `1ea5771340daa24f3475b37b8fbd0a5b784e18e8`). This repository is an independently tested portfolio revision of that project, not a claim of sole authorship or independent production deployment. The original upstream files and dataset remain separate.
