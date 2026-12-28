@@ -2,7 +2,7 @@
 
 A Streamlit educational machine-learning studio for fictional study routines, model comparisons and transparent hold-out evaluation.
 
-**Original project:** [Ahmed Khater — smart](https://github.com/hamedxx420-rgb/smart) (commit `1ea5771340daa24f3475b37b8fbd0a5b784e18e8`). This repository is an AI-assisted, independently tested portfolio revision of that project, not a claim of sole authorship or independent production deployment. The original upstream files and dataset remain separate.
+**Original project:** [Ahmed Khater — smart](https://github.com/hamedxx420-rgb/smart) (commit `1ea5771340daa24f3475b37b8fbd0a5b784e18e8`). This repository is an independently tested portfolio revision of that project, not a claim of sole authorship or independent production deployment. The original upstream files and dataset remain separate.
 
 ## Interface preview
 
@@ -10,7 +10,7 @@ A Streamlit educational machine-learning studio for fictional study routines, mo
 
 *Historical capture on the original educational dataset, showing aggregate held-out results and fictional scenario inputs. The public demo uses independently generated fictional data; its metrics differ.*
 
-[Explore the full portfolio](https://ahmed-khater-datafolio.workspace-934913.chatgpt.site/#projects).
+[Explore the full portfolio](https://ahmed-mohamed-610.github.io/portfolio/#projects).
 
 ## Features
 
