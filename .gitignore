@@ -1,0 +1,19 @@
+# Local-only resources and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+StudentPerformanceFactors.csv
+**/private_data/
+*.joblib
+*.pkl
+evaluation.json
+student_performance_evaluation.png
