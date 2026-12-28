@@ -61,3 +61,13 @@ Regression RMSE was 2.620 and R² was 0.560; standard classification accuracy wa
 Educational fictional scenarios only. The original illustrative 67-point classification threshold is not any school's grading policy. Models describe associations, not causal effect, fairness, a probability of passing, or evidence for grading, admissions, triage, or intervention. No real learner should be evaluated using this tool. Sensitive/background fields are intentionally excluded but that does not establish fairness.
 
 The synthetic fixture is part of this revision; no license or permissions for the original dataset or original upstream code are asserted. Public package excludes raw source data, notebook, previous student results and any credentials.
+
+### Input robustness
+Nonfinite numeric inputs are treated as missing before train-only imputation. Validation fails explicitly if a grouped partition cannot represent both illustrative classes, instead of reporting misleading metrics. Regression tests cover nonfinite features.
+
+### Current demo captures
+Actual local Chromium renderings, 2026-12-28, using only fictional/synthetic data. All non-loopback requests were blocked during testing.
+
+![Desktop demonstration](docs/current-demo-desktop.jpg)
+
+[Mobile demonstration](docs/current-demo-mobile.jpg)
