@@ -1,6 +1,9 @@
 import unittest
 import numpy as np
 import pandas as pd
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from model import DATA
 from model import train_models, load_dataset, scenario, FEATURES, SCENARIO_RANGES
 
 class ModelTests(unittest.TestCase):
@@ -41,6 +44,18 @@ class ModelTests(unittest.TestCase):
             self.assertTrue(0<=s["neighbor_share"]<=1)
         low["Hours_Studied"]=50
         with self.assertRaises(ValueError): scenario(self.bundle,low)
+    def test_nonfinite_feature_is_imputed(self):
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/"fixture.csv"
+            raw=pd.read_csv(DATA).astype({"Hours_Studied":float, "Sleep_Hours":float})
+            raw.loc[0,"Hours_Studied"]=np.inf
+            raw.loc[1,"Sleep_Hours"]=-np.inf
+            raw.to_csv(path,index=False)
+            data,_=load_dataset(path)
+            self.assertTrue(data.Hours_Studied.isna().any())
+            self.assertTrue(data.Sleep_Hours.isna().any())
+            b=train_models(path)
+            self.assertTrue(np.isfinite(b.summary["mae"]))
     def test_determinism(self):
         b2=train_models()
         self.assertEqual(b2.training_indices,self.bundle.training_indices)

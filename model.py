@@ -57,7 +57,8 @@ def load_dataset(path: Path = DATA) -> tuple[pd.DataFrame, dict]:
         raise ValueError(f"Dataset lacks required columns: {', '.join(missing)}")
     df = raw[FEATURES + [TARGET]].copy()
     for col in NUMERICS + [TARGET]:
-        df[col] = pd.to_numeric(df[col], errors="coerce")
+        parsed = pd.to_numeric(df[col], errors="coerce")
+        df[col] = parsed.where(np.isfinite(parsed))
     valid = df[TARGET].between(0, 100)
     # Remove identical feature/label rows (other source columns are not model inputs).
     clean = df.loc[valid].drop_duplicates().reset_index(drop=True)
@@ -87,6 +88,10 @@ def train_models(path: Path = DATA) -> ModelBundle:
     groups = pd.util.hash_pandas_object(x, index=False).to_numpy()
     splitter = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED)
     train_idx, test_idx = next(splitter.split(x, y_class, groups))
+    # Both partitions need both classes for meaningful balanced accuracy,
+    # and for scenario() to extract the positive-class probability.
+    if y_class.iloc[train_idx].nunique() != 2 or y_class.iloc[test_idx].nunique() != 2:
+        raise ValueError("Grouped validation cannot represent both classes in each partition.")
     x_train, x_test = x.iloc[train_idx], x.iloc[test_idx]
     y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
     c_train, c_test = y_class.iloc[train_idx], y_class.iloc[test_idx]
